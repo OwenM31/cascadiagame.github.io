@@ -5336,3 +5336,163 @@ top: 290px;
 	}
 
 }
+
+
+/* ===================== SCORING CARDS A–G UI & SVG RENDERER ===================== */
+
+#scoringCardPresetControls {
+	margin: 10px auto 14px;
+}
+
+#scoringCardPresetControls .button {
+	font-weight: 600;
+	border: 1px solid #d5c7b2;
+}
+
+#goalTilesContainer #goalList li .goalCardPreviewSlot {
+	display: block;
+}
+
+.cardLetterPicker {
+	display: flex;
+	justify-content: center;
+	gap: 3px;
+	margin: 6px auto 0;
+	width: 91%;
+}
+
+.cardLetterPicker .cardLetterBtn {
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 3px 0;
+	font-family: 'Trebuchet MS', Arial, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	color: #4b2a10;
+	background-color: #f4ede0;
+	border: 1px solid #bda88a;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cardLetterPicker .cardLetterBtn.is-landmarks {
+	background-color: #ebe0ce;
+}
+
+.cardLetterPicker .cardLetterBtn:hover {
+	background-color: #dfd0b8;
+	border-color: #8c6339;
+}
+
+.cardLetterPicker .cardLetterBtn.is-selected {
+	background-color: #1d785a;
+	color: #ffffff;
+	border-color: #155c44;
+}
+
+/* Programmatic SVG/HTML Scoring Cards (Cards B–G) */
+.svgScoringCard {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	line-height: 0;
+	vertical-align: top;
+}
+
+.svgScoringCard .svgScoringCardGraphic {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.svgScoringCard .svgCardTokenBadge {
+	position: absolute;
+	top: 1.5%;
+	right: 4.5%;
+	width: 19.5%;
+	height: auto;
+	border-radius: 50%;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.42);
+	pointer-events: none;
+}
+
+#goalTilesContainer #goalList li .svgScoringCard.goalScoring {
+	width: 91%;
+	margin: 0 auto;
+	cursor: pointer;
+}
+
+.svgScoringCard.goalScoringModalImg {
+	width: 440px;
+	max-width: 100%;
+	display: block;
+	margin: 0 auto;
+}
+
+#tileTokenContainer.finalScoring .largeWildlifeFinalScoringInfo .endGameScoringCardGraphic {
+	width: 385px;
+	max-width: 100%;
+	display: block;
+}
+
+#quickViewTabletGoalLayerList li .goalLayerScoring {
+	width: 100%;
+	display: block;
+}
+
+#quickViewMobileGoalLayer #quickViewMobileGoalFullImages .mobileGoalImg > img,
+#quickViewMobileGoalLayer #quickViewMobileGoalFullImages .mobileGoalImg > .svgScoringCard {
+	width: 100%;
+	display: block;
+}
+
+/* Desktop Sidebar & End-Game Bar Thumbnails (Cards B–G) */
+.svgScoringThumbnail {
+	display: block;
+	line-height: 0;
+}
+
+.svgScoringThumbnail .svgScoringThumbnailGraphic {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* Mobile Thumbnail Corner Letter Badge (Cards A–G) */
+.mobileCardLetterBadge {
+	position: absolute;
+	right: 3px;
+	bottom: 3px;
+	z-index: 2;
+	background-color: #3c1e09;
+	color: #ffffff;
+	font-family: 'Trebuchet MS', Arial, sans-serif;
+	font-weight: 700;
+	font-size: 11px;
+	line-height: 1;
+	padding: 2px 4px;
+	border-radius: 3px;
+	border: 1px solid #dfc296;
+	pointer-events: none;
+}
+
+@media screen and (max-width: 599px) {
+	#scoringCardPresetControls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px;
+		padding: 0 8px;
+	}
+
+	.cardLetterPicker .cardLetterBtn {
+		font-size: 11px;
+		padding: 3px 0;
+	}
+
+	#tileTokenContainer.finalScoring .largeWildlifeFinalScoringInfo .endGameScoringCardGraphic {
+		width: 100%;
+	}
+}

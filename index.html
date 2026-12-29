@@ -76,23 +76,45 @@
 
 			<div id="goalTilesContainer">
 
-				<p class="has-text-centered title is-5">Wildlife Scoring Objectives (Click to enlarge)</p>
+				<p class="has-text-centered title is-5">Wildlife Scoring Objectives (Click card to enlarge, or choose A–G below)</p>
+
+				<div id="scoringCardPresetControls" class="buttons is-centered">
+					<button id="presetAllA" class="button is-small is-light" title="Reset all animals to Card A">All A (Classic)</button>
+					<button id="presetRandomBase" class="button is-small is-info is-light" title="Randomize Base Game Cards A–D">Random A–D</button>
+					<button id="presetRandomLandmarks" class="button is-small is-warning is-light" title="Randomize Landmarks Expansion Cards E–G">Random E–G</button>
+					<button id="presetRandomAll" class="button is-small is-success is-light" title="Randomize All Cards A–G">Random A–G</button>
+				</div>
 
 				<ul id="goalList">
-					<li>
-						<img id="bear-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/bear-small.jpg" alt="Bear Goal Thumbnail" />
+					<li data-animal="bear">
+						<div class="goalCardPreviewSlot" data-animal="bear">
+							<img id="bear-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/bear-small.jpg" alt="Bear Goal Thumbnail" />
+						</div>
+						<div class="cardLetterPicker" data-animal="bear" role="group" aria-label="Bear scoring card"></div>
 					</li>
-					<li>
-						<img id="elk-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/elk-small.jpg" alt="Elk Goal Thumbnail" />
+					<li data-animal="elk">
+						<div class="goalCardPreviewSlot" data-animal="elk">
+							<img id="elk-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/elk-small.jpg" alt="Elk Goal Thumbnail" />
+						</div>
+						<div class="cardLetterPicker" data-animal="elk" role="group" aria-label="Elk scoring card"></div>
 					</li>
-					<li>
-						<img id="fox-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/fox-small.jpg" alt="Fox Goal Thumbnail" />
+					<li data-animal="fox">
+						<div class="goalCardPreviewSlot" data-animal="fox">
+							<img id="fox-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/fox-small.jpg" alt="Fox Goal Thumbnail" />
+						</div>
+						<div class="cardLetterPicker" data-animal="fox" role="group" aria-label="Fox scoring card"></div>
 					</li>
-					<li>
-						<img id="hawk-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/hawk-small.jpg" alt="Hawk Goal Thumbnail" />
+					<li data-animal="hawk">
+						<div class="goalCardPreviewSlot" data-animal="hawk">
+							<img id="hawk-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/hawk-small.jpg" alt="Hawk Goal Thumbnail" />
+						</div>
+						<div class="cardLetterPicker" data-animal="hawk" role="group" aria-label="Hawk scoring card"></div>
 					</li>
-					<li>
-						<img id="salmon-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/salmon-small.jpg" alt="Salmon Goal Thumbnail" />
+					<li data-animal="salmon">
+						<div class="goalCardPreviewSlot" data-animal="salmon">
+							<img id="salmon-showWildlifeScoringModal" class="goalScoring" src="img/scoring-goals/salmon-small.jpg" alt="Salmon Goal Thumbnail" />
+						</div>
+						<div class="cardLetterPicker" data-animal="salmon" role="group" aria-label="Salmon scoring card"></div>
 					</li>
 				</ul>
 
@@ -144,22 +166,27 @@
 					<div id="bear-mobileFinalScoringModalTrigger" class="mobileGoalScoringThumbnailContainer mobileFinalScoringItemTrigger mobileActiveScoringItemTrigger">
 						<img class="mobileGoalScoringTransparentLayer" src="img/mobileScoringGoal-transparentLayer.png" alt="Transparent Layer Image" />
 						<img class="mobileGoalScoringThumbnail" src="img/scoring-goals/bear-mobile-end-scoring.jpg" alt="Bear Mobile Scoring Thumbnail" />
+						<span class="mobileCardLetterBadge" data-animal="bear">A</span>
 					</div>
 					<div id="elk-mobileFinalScoringModalTrigger" class="mobileGoalScoringThumbnailContainer mobileFinalScoringItemTrigger mobileActiveScoringItemTrigger">
 						<img class="mobileGoalScoringTransparentLayer" src="img/mobileScoringGoal-transparentLayer.png" alt="Transparent Layer Image" />
 						<img class="mobileGoalScoringThumbnail" src="img/scoring-goals/elk-mobile-end-scoring.jpg" alt="Elk Mobile Scoring Thumbnail" />
+						<span class="mobileCardLetterBadge" data-animal="elk">A</span>
 					</div>
 					<div id="fox-mobileFinalScoringModalTrigger" class="mobileGoalScoringThumbnailContainer mobileFinalScoringItemTrigger mobileActiveScoringItemTrigger">
 						<img class="mobileGoalScoringTransparentLayer" src="img/mobileScoringGoal-transparentLayer.png" alt="Transparent Layer Image" />
 						<img class="mobileGoalScoringThumbnail" src="img/scoring-goals/fox-mobile-end-scoring.jpg" alt="Fox Mobile Scoring Thumbnail" />
+						<span class="mobileCardLetterBadge" data-animal="fox">A</span>
 					</div>
 					<div id="hawk-mobileFinalScoringModalTrigger" class="mobileGoalScoringThumbnailContainer mobileFinalScoringItemTrigger mobileActiveScoringItemTrigger">
 						<img class="mobileGoalScoringTransparentLayer" src="img/mobileScoringGoal-transparentLayer.png" alt="Transparent Layer Image" />
 						<img class="mobileGoalScoringThumbnail" src="img/scoring-goals/hawk-mobile-end-scoring.jpg" alt="Hawk Mobile Scoring Thumbnail" />
+						<span class="mobileCardLetterBadge" data-animal="hawk">A</span>
 					</div>
 					<div id="salmon-mobileFinalScoringModalTrigger" class="mobileGoalScoringThumbnailContainer mobileFinalScoringItemTrigger mobileActiveScoringItemTrigger">
 						<img class="mobileGoalScoringTransparentLayer" src="img/mobileScoringGoal-transparentLayer.png" alt="Transparent Layer Image" />
 						<img class="mobileGoalScoringThumbnail" src="img/scoring-goals/salmon-mobile-end-scoring.jpg" alt="Salmon Mobile Scoring Thumbnail" />
+						<span class="mobileCardLetterBadge" data-animal="salmon">A</span>
 					</div>
 				</div>
 
@@ -207,19 +234,19 @@
 
 				<ul id="quickViewTabletGoalLayerList">
 
-					<li>
+					<li data-animal="bear">
 						<img class="goalLayerScoring" src="img/scoring-goals/bear-large.jpg" alt="Bear Scoring Image" />
 					</li>
-					<li>
+					<li data-animal="elk">
 						<img class="goalLayerScoring" src="img/scoring-goals/elk-large.jpg" alt="Elk Scoring Image" />
 					</li>
-					<li>
+					<li data-animal="fox">
 						<img class="goalLayerScoring" src="img/scoring-goals/fox-large.jpg" alt="Fox Scoring Image" />
 					</li>
-					<li>
+					<li data-animal="hawk">
 						<img class="goalLayerScoring" src="img/scoring-goals/hawk-large.jpg" alt="Hawk Scoring Image" />
 					</li>
-					<li>
+					<li data-animal="salmon">
 						<img class="goalLayerScoring" src="img/scoring-goals/salmon-large.jpg" alt="Salmon Scoring Image" />
 					</li>
 
@@ -231,29 +258,44 @@
 
 						<div id="quickViewGoalThumnail-bear" class="mobileThumbnail activeQuickViewGoal">
 							<img class="mobileThumbnailImg" src="img/scoring-goals/bear-mobile-end-scoring.jpg" alt="Bear Scoring Thumbnail" />
+							<span class="mobileCardLetterBadge" data-animal="bear">A</span>
 							<img class="mobileThumbnailActiveFrame" src="img/mobileScoringGoal-hover.png" alt="Active Thumbnail Frame" />
 						</div>
 						<div id="quickViewGoalThumnail-elk" class="mobileThumbnail">
 							<img class="mobileThumbnailImg" src="img/scoring-goals/elk-mobile-end-scoring.jpg" alt="Elk Scoring Thumbnail" />
+							<span class="mobileCardLetterBadge" data-animal="elk">A</span>
 						</div>
 						<div id="quickViewGoalThumnail-fox" class="mobileThumbnail">
 							<img class="mobileThumbnailImg" src="img/scoring-goals/fox-mobile-end-scoring.jpg" alt="Fox Scoring Thumbnail" />
+							<span class="mobileCardLetterBadge" data-animal="fox">A</span>
 						</div>
 						<div id="quickViewGoalThumnail-hawk" class="mobileThumbnail">
 							<img class="mobileThumbnailImg" src="img/scoring-goals/hawk-mobile-end-scoring.jpg" alt="Hawk Scoring Thumbnail" />
+							<span class="mobileCardLetterBadge" data-animal="hawk">A</span>
 						</div>
 						<div id="quickViewGoalThumnail-salmon" class="mobileThumbnail">
 							<img class="mobileThumbnailImg" src="img/scoring-goals/salmon-mobile-end-scoring.jpg" alt="Salmon Scoring Thumbnail" />
+							<span class="mobileCardLetterBadge" data-animal="salmon">A</span>
 						</div>
 
 					</div>
 
 					<div id="quickViewMobileGoalFullImages">
-						<img id="quickViewGoalImg-bear" class="mobileGoalImg activeQuickViewGoalImg" src="img/scoring-goals/bear-large.jpg" alt="Bear Scoring Image" />
-						<img id="quickViewGoalImg-elk" class="mobileGoalImg" src="img/scoring-goals/elk-large.jpg" alt="Elk Scoring Image" />
-						<img id="quickViewGoalImg-fox" class="mobileGoalImg" src="img/scoring-goals/fox-large.jpg" alt="Fox Scoring Image" />
-						<img id="quickViewGoalImg-hawk" class="mobileGoalImg" src="img/scoring-goals/hawk-large.jpg" alt="Hawk Scoring Image" />
-						<img id="quickViewGoalImg-salmon" class="mobileGoalImg" src="img/scoring-goals/salmon-large.jpg" alt="Salmon Scoring Image" />
+						<div id="quickViewGoalImg-bear" class="mobileGoalImg activeQuickViewGoalImg" data-animal="bear">
+							<img src="img/scoring-goals/bear-large.jpg" alt="Bear Scoring Image" />
+						</div>
+						<div id="quickViewGoalImg-elk" class="mobileGoalImg" data-animal="elk">
+							<img src="img/scoring-goals/elk-large.jpg" alt="Elk Scoring Image" />
+						</div>
+						<div id="quickViewGoalImg-fox" class="mobileGoalImg" data-animal="fox">
+							<img src="img/scoring-goals/fox-large.jpg" alt="Fox Scoring Image" />
+						</div>
+						<div id="quickViewGoalImg-hawk" class="mobileGoalImg" data-animal="hawk">
+							<img src="img/scoring-goals/hawk-large.jpg" alt="Hawk Scoring Image" />
+						</div>
+						<div id="quickViewGoalImg-salmon" class="mobileGoalImg" data-animal="salmon">
+							<img src="img/scoring-goals/salmon-large.jpg" alt="Salmon Scoring Image" />
+						</div>
 					</div>
 
 				</div>
@@ -599,6 +641,10 @@
 	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
 	<script type="text/javascript" src="js/data.js"></script>
+	<script type="text/javascript" src="js/hex-utils.js"></script>
+	<script type="text/javascript" src="js/scoring-cards.js"></script>
+	<script type="text/javascript" src="js/scoring-engine.js"></script>
+	<script type="text/javascript" src="js/scoring-card-renderer.js"></script>
 	<script type="text/javascript" src="js/scripts.js"></script>
 	<script type="text/javascript" src="js/image-preloader.js"></script>
 

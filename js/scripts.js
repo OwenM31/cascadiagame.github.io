@@ -2,6 +2,129 @@ var turnsLeft = 20;
 
 var wildlife = ['bear', 'fox', 'elk', 'hawk', 'salmon'];
 
+var SCORING_CARDS_STORAGE_KEY = 'cascadia_selected_scoring_cards_v1';
+var selectedScoringCards = {
+	bear: 'A',
+	elk: 'A',
+	fox: 'A',
+	hawk: 'A',
+	salmon: 'A'
+};
+
+function loadSelectedScoringCards() {
+	try {
+		var raw = window.localStorage && window.localStorage.getItem(SCORING_CARDS_STORAGE_KEY);
+		if (!raw) return;
+		var parsed = JSON.parse(raw);
+		if (!parsed || typeof parsed !== 'object') return;
+		var animals = CascadiaScoringCards.ANIMALS;
+		var letters = CascadiaScoringCards.CARD_LETTERS;
+		for (var i = 0; i < animals.length; i++) {
+			var a = animals[i];
+			var val = parsed[a];
+			if (typeof val === 'string' && letters.indexOf(val.toUpperCase()) !== -1) {
+				selectedScoringCards[a] = val.toUpperCase();
+			}
+		}
+	} catch (e) {
+		// Ignore storage access errors
+	}
+}
+
+function saveSelectedScoringCards() {
+	try {
+		if (window.localStorage) {
+			window.localStorage.setItem(SCORING_CARDS_STORAGE_KEY, JSON.stringify(selectedScoringCards));
+		}
+	} catch (e) {
+		// Ignore storage access errors
+	}
+}
+
+function initCardLetterPickers() {
+	var animals = CascadiaScoringCards.ANIMALS;
+	var letters = CascadiaScoringCards.CARD_LETTERS;
+	for (var i = 0; i < animals.length; i++) {
+		var animal = animals[i];
+		var picker = $('.cardLetterPicker[data-animal="' + animal + '"]');
+		var html = '';
+		for (var j = 0; j < letters.length; j++) {
+			var letter = letters[j];
+			var isLandmark = letter === 'E' || letter === 'F' || letter === 'G';
+			html += '<button type="button" class="cardLetterBtn' + (isLandmark ? ' is-landmarks' : '') + '" data-animal="' + animal + '" data-letter="' + letter + '" title="' + CascadiaScoringCards.ANIMAL_META[animal].name + ' Card ' + letter + '">' + letter + '</button>';
+		}
+		picker.html(html);
+	}
+}
+
+function syncAllScoringCardUI() {
+	var animals = CascadiaScoringCards.ANIMALS;
+	for (var i = 0; i < animals.length; i++) {
+		var animal = animals[i];
+		var letter = selectedScoringCards[animal] || 'A';
+		var meta = CascadiaScoringCards.ANIMAL_META[animal];
+		var card = CascadiaScoringCards.getCard(animal, letter);
+
+		// 1. Setup screen card preview & active letter button
+		$('#goalList .goalCardPreviewSlot[data-animal="' + animal + '"]').html(
+			CascadiaCardRenderer.renderFullCardHTML(animal, letter, {
+				id: animal + '-showWildlifeScoringModal',
+				className: 'goalScoring',
+				imageVariant: 'small'
+			})
+		);
+		$('.cardLetterPicker[data-animal="' + animal + '"] .cardLetterBtn').removeClass('is-selected');
+		$('.cardLetterPicker[data-animal="' + animal + '"] .cardLetterBtn[data-letter="' + letter + '"]').addClass('is-selected');
+
+		// 2. Modal title & body
+		$('#' + animal + 'ScoringModal .modal-card-title').text(meta.name + ' Scoring Objective — Card ' + letter + ' (' + card.subtitle + ')');
+		$('#' + animal + 'ScoringModal .modal-card-body').html(
+			CascadiaCardRenderer.renderFullCardHTML(animal, letter, {
+				className: 'goalScoringModalImg',
+				imageVariant: 'large'
+			})
+		);
+
+		// 3. In-game desktop sidebar thumbnail
+		var sidebarThumbHTML = CascadiaCardRenderer.renderDesktopThumbnailHTML(animal, letter);
+		$('#' + animal + '-ScoringModalTrigger .goalScoringThumbnail').replaceWith(sidebarThumbHTML);
+
+		// 4. End-game desktop top bar thumbnail
+		var endBarThumbHTML = CascadiaCardRenderer.renderDesktopThumbnailHTML(animal, letter);
+		$('#' + animal + '-FinalScoringModalTrigger .goalScoringThumbnail').replaceWith(endBarThumbHTML);
+
+		// 5. Tablet quick-view full cards
+		$('#quickViewTabletGoalLayerList li[data-animal="' + animal + '"]').html(
+			CascadiaCardRenderer.renderFullCardHTML(animal, letter, {
+				className: 'goalLayerScoring',
+				imageVariant: 'large'
+			})
+		);
+
+		// 6. Mobile quick-view full cards & mobile letter badges
+		$('#quickViewGoalImg-' + animal).html(
+			CascadiaCardRenderer.renderFullCardHTML(animal, letter, {
+				imageVariant: 'large'
+			})
+		);
+		$('.mobileCardLetterBadge[data-animal="' + animal + '"]').text(letter);
+	}
+}
+
+function setAllScoringCards(letterOrArray) {
+	var animals = CascadiaScoringCards.ANIMALS;
+	for (var i = 0; i < animals.length; i++) {
+		if (Array.isArray(letterOrArray)) {
+			var idx = Math.floor(Math.random() * letterOrArray.length);
+			selectedScoringCards[animals[i]] = letterOrArray[idx];
+		} else {
+			selectedScoringCards[animals[i]] = letterOrArray;
+		}
+	}
+	saveSelectedScoringCards();
+	syncAllScoringCardUI();
+}
+
 var tokenNums = {
 	bear: 20,
 	salmon: 20,
@@ -171,7 +294,9 @@ $(document).ready(function(){
 	let subTitleText = $('#setupLayer.layer .subtitle.is-6').html();
 	setupTiles(46); // Enter total number of tiles to be used in game as argument
 	setupTokens();
-	// setupScoringGoals(scoringGoalMode); //all or beginner
+	loadSelectedScoringCards();
+	initCardLetterPickers();
+	syncAllScoringCardUI();
 	updateNextTurn('setup');
 	checkScreenWidth();
 
@@ -331,14 +456,31 @@ $(document).on(touchEvent,'#hideWildlifeGoals',function(){
 	$('#gameLayer #goalLayerListContainer').hide();
 });
 
-
-$(document).on(touchEvent,'#hideWildlifeGoals',function(){
-	if(currentView == 'mobile') {
-		$('.hideWhenShowingGoalsMobile').show();
-	} else if(currentView == 'tablet') {
-		$('.hideWhenShowingGoalsTablet').show();
+$(document).on(touchEvent,'.cardLetterPicker .cardLetterBtn',function(e){
+	e.stopPropagation();
+	var animal = $(this).attr('data-animal');
+	var letter = $(this).attr('data-letter');
+	if (animal && letter) {
+		selectedScoringCards[animal] = letter;
+		saveSelectedScoringCards();
+		syncAllScoringCardUI();
 	}
-	$('#gameLayer #goalLayerListContainer').hide();
+});
+
+$(document).on(touchEvent,'#presetAllA',function(){
+	setAllScoringCards('A');
+});
+
+$(document).on(touchEvent,'#presetRandomBase',function(){
+	setAllScoringCards(['A', 'B', 'C', 'D']);
+});
+
+$(document).on(touchEvent,'#presetRandomLandmarks',function(){
+	setAllScoringCards(['E', 'F', 'G']);
+});
+
+$(document).on(touchEvent,'#presetRandomAll',function(){
+	setAllScoringCards(['A', 'B', 'C', 'D', 'E', 'F', 'G']);
 });
 
 
@@ -421,17 +563,11 @@ $(document).on(touchEvent,'#commenceGame',function(){
 	$('body').addClass('gameView');
 	$('.layer').hide();
 	$('#gameLayer').show();
-	// setupGoalTileThumbnails();
+	syncAllScoringCardUI();
 	setupInitialTokensAndTiles();
 	initiateMap();
 	// set to false since there are no Nature Tokens to use at the start of the game
 	updateNatureCubesNum(false);
-});
-
-$(document).on(touchEvent,'#goalTilesContainer #goalList .goalScoring',function(){
-	var targID = $(this).attr('id');
-	var thisWildlife = targID.split('-');
-	$('#' + thisWildlife[0] + 'ScoringModal').addClass('is-active');
 });
 
 $(document).on(touchEvent,'.zoomOptions .zoomOption.activeZoom',function(){
@@ -2951,7 +3087,7 @@ function endOfGameSetup() {
 			</div>
 
 			<div id="bear-finalScoringContainer" class="largeWildlifeFinalScoringInfo finalScoringItem inactiveScoringItem">
-				<img src="img/scoring-goals/bear-large.jpg" alt="" />
+				${CascadiaCardRenderer.renderFullCardHTML('bear', selectedScoringCards.bear, { imageVariant: 'large', className: 'endGameScoringCardGraphic' })}
 				
 				<div class="individualWildlifeScoringInputContainer">								
 					<img class="individualWildlifeScore-background" src="img/scoring/bearScore.jpg" alt="" />
@@ -2962,7 +3098,7 @@ function endOfGameSetup() {
 			</div>
 
 			<div id="elk-finalScoringContainer" class="largeWildlifeFinalScoringInfo finalScoringItem inactiveScoringItem">
-				<img src="img/scoring-goals/elk-large.jpg" alt="" />
+				${CascadiaCardRenderer.renderFullCardHTML('elk', selectedScoringCards.elk, { imageVariant: 'large', className: 'endGameScoringCardGraphic' })}
 
 				<div class="individualWildlifeScoringInputContainer">								
 					<img class="individualWildlifeScore-background" src="img/scoring/elkScore.jpg" alt="" />
@@ -2973,7 +3109,7 @@ function endOfGameSetup() {
 			</div>
 
 			<div id="fox-finalScoringContainer" class="largeWildlifeFinalScoringInfo finalScoringItem inactiveScoringItem">
-				<img src="img/scoring-goals/fox-large.jpg" alt="" />
+				${CascadiaCardRenderer.renderFullCardHTML('fox', selectedScoringCards.fox, { imageVariant: 'large', className: 'endGameScoringCardGraphic' })}
 				
 				<div class="individualWildlifeScoringInputContainer">								
 					<img class="individualWildlifeScore-background" src="img/scoring/foxScore.jpg" alt="" />
@@ -2984,7 +3120,7 @@ function endOfGameSetup() {
 			</div>
 
 			<div id="hawk-finalScoringContainer" class="largeWildlifeFinalScoringInfo finalScoringItem inactiveScoringItem">
-				<img src="img/scoring-goals/hawk-large.jpg" alt="" />
+				${CascadiaCardRenderer.renderFullCardHTML('hawk', selectedScoringCards.hawk, { imageVariant: 'large', className: 'endGameScoringCardGraphic' })}
 				
 				<div class="individualWildlifeScoringInputContainer">								
 					<img class="individualWildlifeScore-background" src="img/scoring/hawkScore.jpg" alt="" />
@@ -2995,7 +3131,7 @@ function endOfGameSetup() {
 			</div>
 
 			<div id="salmon-finalScoringContainer" class="largeWildlifeFinalScoringInfo finalScoringItem inactiveScoringItem">
-				<img src="img/scoring-goals/salmon-large.jpg" alt="" />
+				${CascadiaCardRenderer.renderFullCardHTML('salmon', selectedScoringCards.salmon, { imageVariant: 'large', className: 'endGameScoringCardGraphic' })}
 				
 				<div class="individualWildlifeScoringInputContainer">								
 					<img class="individualWildlifeScore-background" src="img/scoring/salmonScore.jpg" alt="" />
@@ -3265,18 +3401,21 @@ function setupFinalScoring() {
 		$(this).attr('src', `img/tokens/${tokenWildlife}.png`);
 	})
 
+	allPlacedTiles = {};
+	allPlacedTokens = {};
+
 	checkForBlanks();
 	processPlacedTilesAndTokens();
 
-	calculateBearTokenScoring();
-	calculateElkTokenScoring();
-	calculateFoxTokenScoring();
-	calculateHawkTokenScoring();
-	calculateSalmonTokenScoring();
+	const wildlifeResults = CascadiaScoringEngine.scoreAllWildlife(selectedScoringCards, {
+		placedTiles: allPlacedTiles,
+		placedTokens: allPlacedTokens
+	});
 
 	const allWildlife = Object.keys(tokenScoring);
 
 	for (const currentWildlife of allWildlife) {
+		tokenScoring[currentWildlife] = wildlifeResults[currentWildlife] || { totalScore: 0, groups: [] };
 		$('#wildlifeScoringTable.finalScoringTable .scoreCell #' + currentWildlife + '-wildlifeScoringInput').html(tokenScoring[currentWildlife].totalScore);
 
 		$('#tileTokenContainer.finalScoring .finalScoringItem #' + currentWildlife + '-individualWildlifeScoringInput .individualPointsNum').html(tokenScoring[currentWildlife].totalScore);
